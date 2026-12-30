@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import './catalogo.css'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -10,10 +11,10 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Evolux Catálogo — Sua vitrine digital, sua regra',
+  title: 'Evolux Catálogo — Uma vitrine com a cara do teu negócio',
   description:
-    'Catálogo online com sua marca, seu domínio e seu controle. Sem mensalidade, sem comissão por venda e sem depender de plataforma de terceiro. Pedidos direto no seu WhatsApp.',
-  generator: 'v0.app',
+    'Serviços ou produtos organizados com a identidade do teu negócio. Conheça as demonstrações do Evolux Catálogo e converse sobre a implantação personalizada.',
+
   icons: {
     icon: [
       {
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#D8A300',
+  themeColor: '#5932EA',
 }
 
 export default function RootLayout({
@@ -41,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR" className={`blackfriday dark ${inter.variable} bg-background`}>
+    <html lang="pt-BR" className={`${inter.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
@@ -49,3 +50,4 @@ export default function RootLayout({
     </html>
   )
 }
+

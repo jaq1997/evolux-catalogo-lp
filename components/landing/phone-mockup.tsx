@@ -1,5 +1,6 @@
 import { MessageCircle, Search, ShoppingBag } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import Image from 'next/image'
 
 export type MockItem = {
   name: string
@@ -8,6 +9,7 @@ export type MockItem = {
 }
 
 type PhoneMockupProps = {
+  variant?: 'servicos' | 'produtos'
   storeName?: string
   categories?: string[]
   items?: MockItem[]
@@ -16,7 +18,24 @@ type PhoneMockupProps = {
   className?: string
 }
 
-export function PhoneMockup({ storeName, categories, items, mediaSrc, alt, className }: PhoneMockupProps) {
+export function PhoneMockup({ variant, storeName, categories, items, mediaSrc, alt, className }: PhoneMockupProps) {
+  if (variant === 'produtos') {
+    return <div className={cn('catalog-preview', className)}>
+      <div className="mirage-header">
+        <Image src="/mirage-inicio.jpg" alt="Mirage Co. Streetwear" width={780} height={1800} />
+      </div>
+      <div className="mirage-grid">
+        <Image src="/mirage-selecao.jpg" alt="Mirage: camiseta branca, moletom vermelho, jaqueta preta e calça azul, com preços sob consulta" width={716} height={1204} />
+      </div>
+    </div>
+  }
+  if (variant === 'servicos') {
+    return <div className={cn('catalog-preview', className)}>
+      <div className="preview-crop preview-servicos">
+        <Image src="/demo-servicos.jpg" alt="Amora Studio: demonstração fictícia de catálogo de serviços de beleza" width={1080} height={1350} sizes="1080px" priority={className === 'hero-phone'} />
+      </div>
+    </div>
+  }
   if (mediaSrc) {
     const isVideo = mediaSrc.endsWith('.mp4') || mediaSrc.endsWith('.webm')
     return (

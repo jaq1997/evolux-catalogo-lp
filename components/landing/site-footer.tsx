@@ -1,37 +1,49 @@
-import { Camera, Mail, MessageCircle, ShoppingBag } from 'lucide-react'
+import type { SVGProps } from 'react'
+import { Mail } from 'lucide-react'
+import Image from 'next/image'
 
-import { CHECKOUT_URL } from '@/lib/site'
+import { NAV_LINKS } from '@/lib/site'
 
-const QUICK_LINKS = [
-  { label: 'Para quem é', href: '#para-quem-e' },
-  { label: 'Comparativo', href: '#comparativo' },
-  { label: 'Quero meu catálogo', href: CHECKOUT_URL },
-  { label: 'FAQ', href: '#faq' },
-]
+const QUICK_LINKS = NAV_LINKS
+
+function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+    </svg>
+  )
+}
 
 const SOCIALS = [
-  { label: 'Instagram', icon: Camera, href: 'https://www.instagram.com/souevolux360/', target: '_blank' },
-  { label: 'WhatsApp', icon: MessageCircle, href: CHECKOUT_URL, target: '_blank' },
+  { label: 'Instagram', icon: InstagramIcon, href: 'https://www.instagram.com/souevolux360/', target: '_blank' },
   { label: 'E-mail', icon: Mail, href: 'mailto:contatoevolux360@gmail.com' },
 ]
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-background">
+    <footer className="site-footer border-t border-border">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <a href="#top" className="flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-brand-foreground">
-                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="text-lg font-extrabold tracking-tight text-foreground">
-                Evolux <span className="text-brand">Catálogo</span>
-              </span>
+              <Image src="/logo-com-tagline.svg" alt="Evolux360" width={190} height={57} className="footer-logo" />
             </a>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Sua vitrine digital com a sua marca, seu domínio e seu controle. Pedidos direto no
-              WhatsApp, sem mensalidade.
+              Ecossistema de tecnologia para pequenos negócios.
+
             </p>
           </div>
 
@@ -96,3 +108,4 @@ export function SiteFooter() {
     </footer>
   )
 }
+
